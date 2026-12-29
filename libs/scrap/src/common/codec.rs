@@ -47,6 +47,19 @@ lazy_static::lazy_static! {
 
 pub const ENCODE_NEED_SWITCH: &'static str = "ENCODE_NEED_SWITCH";
 
+// Hardware rate control budgets `bitrate / fps` bits per frame, and the fps is fixed when the
+// encoder is created. Store the frame rate the viewers asked for before creating an encoder;
+// anything that never stores one keeps the former 30.
+static HW_ENCODER_FPS: std::sync::atomic::AtomicU32 = std::sync::atomic::AtomicU32::new(30);
+
+pub fn set_hw_encoder_fps(fps: u32) {
+    HW_ENCODER_FPS.store(fps.max(1), std::sync::atomic::Ordering::Relaxed);
+}
+
+pub fn hw_encoder_fps() -> u32 {
+    HW_ENCODER_FPS.load(std::sync::atomic::Ordering::Relaxed)
+}
+
 #[derive(Debug, Clone)]
 pub enum EncoderCfg {
     VPX(VpxEncoderConfig),

@@ -673,6 +673,18 @@ impl VideoQoS {
             .clamp(MIN_FPS, MAX_FPS)
     }
 
+    // The frame rate a hardware encoder is created for: what the viewers set, not what
+    // congestion currently allows. It moves only when a viewer changes its setting or joins or
+    // leaves, so the encoder it sizes is not rebuilt while the fps adapts.
+    pub fn encoder_fps(&self) -> u32 {
+        self.users
+            .values()
+            .map(|u| u.custom_fps.unwrap_or(FPS))
+            .min()
+            .unwrap_or(FPS)
+            .clamp(MIN_FPS, MAX_FPS)
+    }
+
     // Get latest quality settings from all users
     pub fn latest_quality(&self) -> Quality {
         self.users
