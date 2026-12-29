@@ -9,7 +9,7 @@ jobs:
   t:
     strategy:
       fail-fast: false
-      matrix: { include: [ { t: a_layout2, r: ubuntu-24.04-arm }, { t: xkbvm, r: ubuntu-24.04 } ] }
+      matrix: { include: [ { t: old119, r: ubuntu-24.04 } ] }
     name: ${{ matrix.t }}
     runs-on: ${{ matrix.r || 'ubuntu-24.04' }}
     timeout-minutes: 60
